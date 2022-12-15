@@ -1,0 +1,20 @@
+
+- ```/```
+   - ```home```
+- ```/login```
+   - ```LoginPage```
+- ```/signup```
+   - ```CreateUser```
+- ```/search```
+   - ```SearchPage```
+      - ```LocalListings```
+- ```/users/:userId```
+   - ```UserListings```
+   - ```userReservations```
+      - ```Reviews```
+- ```/listings/new```
+    - ```createListing```
+- ```/listings/:listingId```
+    - ```showListing```
+- ```/listings/:listingId/edit ```
+    - ```editListing```
