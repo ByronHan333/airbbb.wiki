@@ -6,7 +6,7 @@ AirBbB, an Airbnb clone, is a website where you can find stays anytime, anywhere
 
 - Decide Data structure and setup the backend
 
-### 2. New account creation, login, and guest/demo login (10/11/2022, 3 days)
+### 2. New account creation, login, and guest/demo login (12/23/2022, 2 days)
 
 - Users can sign up, sign in, log out
 - Users can use a demo login to try the site
