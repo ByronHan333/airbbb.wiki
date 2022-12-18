@@ -38,17 +38,17 @@
     users: {
       1: {
         id: 1,
-        firstName: "Phoebe",
-        lastName: "Buffay",
-        email: "Phoebbe@gmail.com",
-        imgUrl: "cozybnb.com/user/photos/1"       
+        firstName: "Ziyuan",
+        lastName: "Han",
+        email: "ziyuan.han@gmail.com",
+        imgUrl: "airbbb.com/user/photos/1"       
       },
       2: {
         id: 2,
-        firstName: "Leon",
-        lastName: "Lardo",
-        email: "Decaprio19@gmail.com",
-        imgUrl: "cozybnb.com/user/photos/2"
+        firstName: "Steve",
+        lastName: "Jobs",
+        email: "steve.jobs@gmail.com",
+        imgUrl: "airbbb.com/user/photos/2"
       }
     },
     reservations: {
@@ -68,7 +68,7 @@
     searchForm: ["Please complete all selections"],
   },
   session: { 
-    userId: 2
+    userId: 1
  }
 } 
 ```
