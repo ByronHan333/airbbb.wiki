@@ -1,46 +1,85 @@
-# Postgres Database Schema
+# PostgreSQL Database Schema
 
 ## `users`
 
 | column name       | data type | details                   |
-| :---------------- | :-------: | :------------------------ |
-| `id`              |  integer  | not null, primary key     |
-| `username`        |  string   | not null, indexed, unique |
-| `email`           |  string   | not null, indexed, unique |
-| `password_digest` |  string   | not null                  |
-| `session_token`   |  string   | not null, indexed, unique |
+|-------------------|-----------|---------------------------|
+| `id`              | integer   | not null, primary key     |
+| `email`           | string    | not null, indexed, unique |
+| `first_name`      | string    | not null, indexed         |
+| `last_name`       | string    | not null, indexed         |
+| `password_digest` | string    | not null                  |
+| `session_token`   | string    | not null, indexed, unique |
+| `bio`             | text      |                           |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
-- index on `username, unique: true`
-- index on `email, unique: true`
-- index on `session_token, unique: true`
-- `has_many listings`
+  - index on `email, unique: true`
+  - index on `first_name, last_name`
+  - index on `session_token, unique: true`
+
+## `bookings`
+
+| column name    | data type | details                        |
+|---------------|-----------|--------------------------------|
+| `id`          | integer   | not null, primary key          |
+| `start_date`  | datetime  | not null                       |
+| `end_date`    | datetime  | not null                       |
+| `num_guests`  | integer   | not null                       |
+| `guest_id`    | integer   | not null, indexed, foreign key |
+| `listing_id`  | integer   | not null, indexed, foreign key |
+| `price`       | float     | not null                       |   
+| `created_at`  | datetime  | not null                       |
+| `updated_at`  | datetime  | not null                       |
+
+  - `guest_id` references `Users`
+  - `listing_id` references `Listings`
+  - index on `guest_id`
+  - index on `listing_id`
 
 ## `listings`
 
-| column name  | data type | details                        |
-| :----------- | :-------: | :----------------------------- |
-| `id`         |  integer  | not null, primary key          |
-| `author_id`  |  integer  | not null, indexed, foreign key |
-| `created_at` | datetime  | not null                       |
-| `updated_at` | datetime  | not null                       |
+| column name   | data type | details                        |
+|---------------|-----------|--------------------------------|
+| `id`          | integer   | not null, primary key          |
+| `title`       | string    | not null                       |
+| `description` | string    | not null                       |
+| `host_id`     | integer   | not null, indexed, foreign key |
+| `address`     | string    | not null                       |
+| `state`       | string    | not null                       |
+| `city`        | string    | not null                       |
+| `zip_code`    | integer   | not null                       |
+| `num_beds`    | integer   | not null                       |
+| `latitute`    | float     | not null                       |
+| `longitude`   | float     | not null                       |
+| `price`       | integer   | not null                       |
+| `created_at`  | datetime  | not_null                       |
+| `updated_at`  | datetime  | not null                       |
 
-- `author_id` references `users`
-- index on `author_id`
-- `belongs_to author`
+  - `host_id` references `Users`
+  - index on `host_id`
+  - `listing` has a `rating`
 
 ## `reviews`
 
-| column name  | data type | details                        |
-| :----------- | :-------: | :----------------------------- |
-| `id`         |  integer  | not null, primary key          |
-| `reviewer_id`|  integer  | not null, indexed, foreign key |
-| `listing_id` |  integer  | not null, indexed, foreign key |
-| `created_at` | datetime  | not null                       |
-| `updated_at` | datetime  | not null                       |
+| column name     | data type | details                        |
+|-----------------|-----------|--------------------------------|
+| `id`            | integer   | not null, primary key          |
+| `body`          | text      | not null                       |
+| `rating`        | float     | not null                       |
+| `guest_id`      | integer   | not null, indexed, foreign key |
+| `listing_id`    | integer   | not null, indexed, foreign key |
+| `cleanliness`   | integer   | not null                       |
+| `communication` | integer   | not null                       |
+| `check_in`      | integer   | not null                       |
+| `accuracy`      | integer   | not null                       |
+| `location`      | integer   | not null                       |
+| `value`         | integer   | not null                       |
+| `created_at`    | datetime  | not null                       |
+| `updated_at`    | datetime  | not null                       |
 
-- `reviewer_id` references `users`
-- index on `reviewer_id`
-- `belongs_to reviewer`
-- `belongs_to listing`
+  - `guest_id` references `Users`
+  - `listing_id` references `Listings`
+  - index on `guest_id`
+  - index on `listing_id`
+  - rating is an average out of 5 stars of `cleanliness, communication, check_in, accuracy, location` and `value`
