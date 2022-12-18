@@ -55,7 +55,9 @@
         1: {
            id: 1, 
            userId: 2,
-           listingId: 1
+           listingId: 1,
+           checkinDate: 2022-12-22,
+           checkoutDate: 2022-12-31
         }
     }
   },
