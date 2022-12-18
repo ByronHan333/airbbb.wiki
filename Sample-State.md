@@ -57,7 +57,8 @@
            userId: 2,
            listingId: 1,
            checkinDate: 2022-12-22,
-           checkoutDate: 2022-12-31
+           checkoutDate: 2022-12-31,
+           numGuests: 3
         }
     }
   },
