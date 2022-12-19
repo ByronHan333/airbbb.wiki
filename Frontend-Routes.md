@@ -1,20 +1,33 @@
+## Front End Routes
 
-- ```/```
-   - ```home```
-- ```/login```
-   - ```LoginPage```
-- ```/signup```
-   - ```CreateUser```
-- ```/search```
-   - ```SearchPage```
-      - ```LocalListings```
-- ```/users/:userId```
-   - ```UserListings```
-   - ```userReservations```
-      - ```Reviews```
-- ```/listings/new```
-    - ```createListing```
-- ```/listings/:listingId```
-    - ```showListing```
-- ```/listings/:listingId/edit ```
-    - ```editListing```
+- `/`
+   - Splash
+   - Search
+       - CalendarComponent
+       - NumGuests
+- `/listings/`
+   - MapComponent
+   - ListingIndex
+- `/listings/:city`
+   - ListingIndex - filtered
+- `/listings/show/:listingId`
+   - BookingForm
+     - CalendarComponent
+     - ReviewsIndex
+     - MapComponent
+- `/users/show/:userId/`
+   - ProfileComponent
+   - ReviewsIndex
+- `/user/:userId/edit-photo`
+   - UpdateUserPhotoComponent
+       - AuthRoute - User must be logged in
+- `/users/:id/bookings`
+  - BookingsIndex
+       - ReviewForm
+- `/listing/:listingId/booking/:bookingId`
+  - BookingShowComponent
+      - AuthRoute - User must be logged in
+- `/new/listing`
+  - CreateListingComponent
+      - AuthRoute - User must be logged in
+      
