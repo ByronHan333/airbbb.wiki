@@ -56,34 +56,34 @@
            price: 1000
         }
     },
-        reviews: {
-              736: {
-                    id: 736,
-                    body: 'I had a wonderful time, the host was wonderful to work with!',
-                    rating: 4.833,
-                    guest_id: 1,
-                    listing_id: 27,
-                    cleanliness: 5,
-                    communication: 5,
-                    check_in: 5,
-                    accuracy: 5,
-                    location: 4,
-                    value: 5
-                   },
-              427: {
-                    id: 468,
-                    body: 'It was alright',
-                    rating: 4.833,
-                    guest_id: 6,
-                    listing_id: 6,
-                    cleanliness: 5,
-                    communication: 5,
-                    check_in: 5,
-                    accuracy: 5,
-                    location: 4,
-                    value: 5
-                  }
-             }
+    reviews: {
+          736: {
+                id: 736,
+                body: 'I had a wonderful time, the host was wonderful to work with!',
+                rating: 4.833,
+                guest_id: 1,
+                listing_id: 27,
+                cleanliness: 5,
+                communication: 5,
+                check_in: 5,
+                accuracy: 5,
+                location: 4,
+                value: 5
+               },
+          427: {
+                id: 468,
+                body: 'It was alright',
+                rating: 4.833,
+                guest_id: 6,
+                listing_id: 6,
+                cleanliness: 5,
+                communication: 5,
+                check_in: 5,
+                accuracy: 5,
+                location: 4,
+                value: 5
+              }
+         }
   },
   ui: {
     loading: true/false,
