@@ -45,7 +45,7 @@
         imgUrl: "airbbb.com/user/photos/2"
       }
     },
-    reservations: {
+    bookings: {
       1: {
          id: 1, 
          userId: 2,
