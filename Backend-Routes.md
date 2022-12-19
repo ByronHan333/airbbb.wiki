@@ -32,3 +32,11 @@
 - `GET /api/bookings` - show users bookings
 - `GET /ap[i/booking/:id` - show individual booking
 - `DELETE /api/bookings/:id` - cancel bookings 
+
+## 
+
+### ```reviews```
+- ```GET /api/reviews``` - return reviews for a listing
+- ```POST /api/reviews``` - create review
+- ```PATCH /api/reviews/:id``` - update review
+- ```DELETE /api/reviews/:id``` - delete review
