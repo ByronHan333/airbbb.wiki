@@ -10,7 +10,6 @@
 | `last_name`       | string    | not null, indexed         |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
-| `bio`             | text      |                           |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
@@ -18,19 +17,19 @@
   - index on `first_name, last_name`
   - index on `session_token, unique: true`
 
-## `bookings`
+## `reservations`
 
 | column name    | data type | details                        |
-|---------------|-----------|--------------------------------|
-| `id`          | integer   | not null, primary key          |
-| `start_date`  | datetime  | not null                       |
-| `end_date`    | datetime  | not null                       |
-| `num_guests`  | integer   | not null                       |
-| `guest_id`    | integer   | not null, indexed, foreign key |
-| `listing_id`  | integer   | not null, indexed, foreign key |
-| `price`       | float     | not null                       |   
-| `created_at`  | datetime  | not null                       |
-| `updated_at`  | datetime  | not null                       |
+|----------------|-----------|--------------------------------|
+| `id`           | integer   | not null, primary key          |
+| `guest_id`     | integer   | not null, indexed, foreign key |
+| `listing_id`   | integer   | not null, indexed, foreign key |
+| `checkin_date` | datetime  | not null                       |
+| `checkout_date`| datetime  | not null                       |
+| `num_guests`   | integer   | not null                       |
+| `price`        | float     | not null                       |   
+| `created_at`   | datetime  | not null                       |
+| `updated_at`   | datetime  | not null                       |
 
   - `guest_id` references `Users`
   - `listing_id` references `Listings`
@@ -46,13 +45,12 @@
 | `description` | string    | not null                       |
 | `host_id`     | integer   | not null, indexed, foreign key |
 | `address`     | string    | not null                       |
-| `state`       | string    | not null                       |
-| `city`        | string    | not null                       |
-| `zip_code`    | integer   | not null                       |
-| `num_beds`    | integer   | not null                       |
 | `latitute`    | float     | not null                       |
 | `longitude`   | float     | not null                       |
 | `price`       | integer   | not null                       |
+| `num_beds`    | integer   | not null                       |
+| `has_wifi`    | boolean   | not null                       |
+| `has_ac`      | boolean   | not null                       |
 | `created_at`  | datetime  | not_null                       |
 | `updated_at`  | datetime  | not null                       |
 
