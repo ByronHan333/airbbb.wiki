@@ -17,7 +17,7 @@
   - index on `first_name, last_name`
   - index on `session_token, unique: true`
 
-## `reservations`
+## `bookings`
 
 | column name    | data type | details                        |
 |----------------|-----------|--------------------------------|
