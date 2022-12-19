@@ -62,7 +62,8 @@
            listingId: 1,
            checkinDate: 2022-12-22,
            checkoutDate: 2022-12-31,
-           numGuests: 3
+           numGuests: 3,
+           price: 1000
         }
     }
   },
