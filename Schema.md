@@ -22,12 +22,12 @@
 | column name    | data type | details                        |
 |----------------|-----------|--------------------------------|
 | `id`           | integer   | not null, primary key          |
-| `guest_id`     | integer   | not null, indexed, foreign key |
-| `listing_id`   | integer   | not null, indexed, foreign key |
+| `guest_id`     | bigint    | not null, indexed, foreign key |
+| `listing_id`   | bigint    | not null, indexed, foreign key |
 | `checkin_date` | datetime  | not null                       |
 | `checkout_date`| datetime  | not null                       |
 | `num_guests`   | integer   | not null                       |
-| `price`        | float     | not null                       |   
+| `total_cost`   | float     | not null                       |   
 | `created_at`   | datetime  | not null                       |
 | `updated_at`   | datetime  | not null                       |
 
@@ -43,7 +43,7 @@
 | `id`          | integer   | not null, primary key          |
 | `title`       | string    | not null                       |
 | `description` | string    | not null                       |
-| `host_id`     | integer   | not null, indexed, foreign key |
+| `host_id`     | bigint    | not null, indexed, foreign key |
 | `address`     | string    | not null                       |
 | `latitute`    | float     | not null                       |
 | `longitude`   | float     | not null                       |
@@ -65,8 +65,8 @@
 | `id`            | integer   | not null, primary key          |
 | `body`          | text      | not null                       |
 | `rating`        | float     | not null                       |
-| `guest_id`      | integer   | not null, indexed, foreign key |
-| `listing_id`    | integer   | not null, indexed, foreign key |
+| `guest_id`      | bigint    | not null, indexed, foreign key |
+| `listing_id`    | bigint    | not null, indexed, foreign key |
 | `cleanliness`   | integer   | not null                       |
 | `communication` | integer   | not null                       |
 | `check_in`      | integer   | not null                       |
